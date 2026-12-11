@@ -1,0 +1,2 @@
+# Paylasim vakitleri (Turkiye saati). Birden fazla icin virgul: 12:30,21:00
+18:00

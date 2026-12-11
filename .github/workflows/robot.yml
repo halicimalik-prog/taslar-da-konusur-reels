@@ -1,0 +1,209 @@
+name: Robot
+
+# Tek dosyada tüm iş akışları. Görevler: test, hazirla, paylas, nabiz, token-yenile
+run-name: ${{ (github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas' }}
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"    # paylaşım (yedek zamanlayıcı)
+    - cron: "11,41 * * * *"         # nabız ayakta değilse kaldırır
+    - cron: "17 5 1,15 * *"         # Instagram anahtarını yenile
+  push:
+    paths:
+      - ".github/workflows/robot.yml"
+      - "videos/**"
+      - "episodes/**"
+  workflow_dispatch:
+    inputs:
+      gorev:
+        description: "Ne yapılsın?"
+        type: choice
+        options: [test, paylas, hazirla, nabiz, token-yenile]
+        default: test
+      zorla:
+        description: "paylas: vakte bakmadan hemen paylaş"
+        type: boolean
+        default: false
+      devral:
+        description: "nabiz: önceki örnekten devral (otomatik)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  test:
+    if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'test' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USERNAME: ${{ vars.IG_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        timeout-minutes: 8
+        run: |
+          command -v ffmpeg && exit 0
+          timeout 240 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
+          curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp
+          sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/
+      - name: Birim testleri
+        run: python3 -m unittest discover -s tests
+      - name: Bölümler ve araçlar
+        run: python3 daily.py dogrula
+      - name: Durum
+        run: python3 daily.py status
+      - name: Vakit kapısı şimdi ne diyor
+        run: python3 saat_kapisi.py
+      - name: Instagram hesabı ve kota (paylaşım YAPMAZ)
+        run: python3 publisher.py test
+
+  hazirla:
+    if: ${{ (((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'hazirla' || ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'hazirla') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: hazirla
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: ffmpeg
+        timeout-minutes: 8
+        run: |
+          command -v ffmpeg && exit 0
+          timeout 240 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
+          curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp
+          sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/
+      - name: Sıradaki bölümü seç
+        id: sec
+        run: python3 daily.py pick-prepare
+      - name: Videoyu Reels biçimine getir ve Release'e yükle
+        if: steps.sec.outputs.hazirla == 'true'
+        run: python3 daily.py build "${{ steps.sec.outputs.id }}"
+      - name: Stok hedefe ulaşmadıysa kendini tekrar başlat
+        if: steps.sec.outputs.hazirla == 'true' && steps.sec.outputs.devam == 'true'
+        run: gh workflow run robot.yml -f gorev=hazirla
+
+  kapi:
+    if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'paylas' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      paylas: ${{ steps.k.outputs.paylas }}
+      slot: ${{ steps.k.outputs.slot }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: k
+        env:
+          ZORLA: ${{ inputs.zorla }}
+        run: |
+          if [ "$ZORLA" = "true" ]; then python3 saat_kapisi.py --zorla; else python3 saat_kapisi.py; fi
+
+  paylas:
+    needs: kapi
+    if: needs.kapi.outputs.paylas == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency:
+      group: paylasim
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USERNAME: ${{ vars.IG_USERNAME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vakit hâlâ boş mu (eşzamanlı çalıştırmaya karşı)
+        id: tekrar
+        run: |
+          git pull --ff-only --quiet || true
+          if [ -n "${{ needs.kapi.outputs.slot }}" ]; then
+            python3 -c "import saat_kapisi as s,sys; p,_,n=s.karar(s.simdi(),s.slotlari_oku(),s.kayitlari_oku()); print(n); sys.exit(0 if p else 1)" \
+              && echo "devam=true" >> "$GITHUB_OUTPUT" || echo "devam=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "devam=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: ffmpeg (yalnızca yeniden kodlama yedeği)
+        if: steps.tekrar.outputs.devam == 'true'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          command -v ffmpeg && exit 0
+          timeout 240 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
+          curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp
+          sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/
+      - name: Paylaş
+        id: yayin
+        if: steps.tekrar.outputs.devam == 'true'
+        run: python3 daily.py publish --slot "${{ needs.kapi.outputs.slot }}"
+      - name: Kaydı commit'le ve push'la
+        if: steps.yayin.outputs.id != ''
+        run: |
+          git config user.name "hikaye-robot"
+          git config user.email "hikaye-robot@users.noreply.github.com"
+          git add state/posted.json
+          git commit -m "Paylaşıldı: ${{ steps.yayin.outputs.id }} (slot ${{ needs.kapi.outputs.slot }})" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
+          echo "push başarısız; kayıt Release notunda duruyor, sonraki çalıştırmada onarılacak" >&2
+          exit 1
+      - name: Paylaşılan videonun Release'ini sil
+        if: steps.yayin.outputs.id != ''
+        run: python3 daily.py temizle "${{ steps.yayin.outputs.id }}"
+      - name: Yeni videoyu hazırlat
+        if: always()
+        run: gh workflow run robot.yml -f gorev=hazirla || true
+
+  nabiz:
+    if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'nabiz' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tek örnek koruması
+        id: koruma
+        env:
+          DEVRAL: ${{ inputs.devral }}
+        run: |
+          DIGER=$(gh run list --workflow robot.yml --limit 50 --json databaseId,status,displayTitle \
+            -q "[.[] | select(.displayTitle==\"nabiz\" and (.status==\"in_progress\" or .status==\"queued\") and .databaseId != ${GITHUB_RUN_ID})] | length")
+          echo "diğer nabız örneği: ${DIGER:-0}"
+          if [ "$DEVRAL" != "true" ] && [ "${DIGER:-0}" -gt 0 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Zaten bir nabız çalışıyor, bu örnek çıkıyor."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Nabız döngüsü
+        if: steps.koruma.outputs.skip != 'true'
+        run: python3 nabiz.py
+
+  token-yenile:
+    if: ${{ ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'token-yenile' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anahtarı yenile ve secret'ı güncelle
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          case "$IG_ACCESS_TOKEN" in IG*) ;; *) echo "IG... anahtarı yok; yenileme atlandı"; exit 0;; esac
+          if [ -z "$GH_TOKEN" ]; then echo "GH_PAT secret'ı yok; yenileme atlandı (README'ye bak)"; exit 0; fi
+          YENI=$(python3 publisher.py yenile | tail -n 1)
+          printf '%s' "$YENI" | gh secret set IG_ACCESS_TOKEN --repo "$GITHUB_REPOSITORY"
+          echo "IG_ACCESS_TOKEN yenilendi."

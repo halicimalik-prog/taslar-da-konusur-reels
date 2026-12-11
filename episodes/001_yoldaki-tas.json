@@ -1,0 +1,18 @@
+{
+  "id": "001",
+  "no": 1,
+  "title": "Yoldaki Taş",
+  "sahneler": [
+    {"n": 1, "anlatim": "Padişah bir gece, yolun ortasına koca bir taş koydurdu. Altına da bir sır sakladı."},
+    {"n": 2, "anlatim": "Sabah ilk tüccar geçti. Taşa baktı... yolunu değiştirdi."},
+    {"n": 3, "anlatim": "Sonra bir ağa geldi. \"Padişah bu yollara hiç bakmıyor!\" diye söylendi. O da geçip gitti."},
+    {"n": 4, "anlatim": "Akşama doğru yaşlı bir köylü göründü. Sırtındaki yükü indirdi. \"Gece biri takılır, düşer\" dedi. Ve taşa omuz verdi."},
+    {"n": 5, "anlatim": "İtti... olmadı. Bir daha itti. Taş sonunda yerinden oynadı."},
+    {"n": 6, "anlatim": "Altından bir kese altın çıktı. Yanında da padişahın notu: \"Bu altın, yolu açanındır.\""},
+    {"n": 7, "anlatim": "O taşı herkes gördü. Ama bir tek o, arkasından geleni düşündü. Taşlar da konuşur... duymasını bilene."}
+  ],
+  "caption": "Yoldaki Taş 🪨\n\nPadişah yolun ortasına koca bir taş koydurdu ve altına bir sır sakladı.\nTüccar dolandı, ağa söylendi... Taşı kim kaldırdı?\n\nSen o yoldan geçseydin ne yapardın? 👇 Yorumlara yaz.\n\n📌 Her gün 18.00'de yeni bir kıssa\nTaşlar da konuşur... duymasını bilene.",
+  "hashtags": ["#taslardakonusur", "#kıssa", "#hikaye", "#ibretlikhikayeler", "#nasihat", "#padişah", "#anadolu", "#iyilik", "#hikayeler", "#reels", "#kesfet", "#yapayzeka"],
+  "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MKPOmF7ngIMr8HhG8X5MT58qef/009486b6-0618-4247-b505-1a09fdef3007.mp4",
+  "higgsfield": {"media_id": "009486b6-0618-4247-b505-1a09fdef3007", "anlatici_ses": "Arthur (30fc8796-ceb6-4a66-b3a7-4a145ef7f346)", "muzik_job": "2a94c149-b430-4cae-aa8a-8a5814c608ad", "montaj": "Higgsfield sandbox ~/tas/tools/montaj.py, ~/tas/ep1"}
+}

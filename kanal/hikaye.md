@@ -1,0 +1,19 @@
+# Taşlar da Konuşur: kanal notları
+
+## Kullanıcının kararları
+- Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
+- Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
+- Sabit açılış cümlesi yok ("Ben taşım..." cümlesi çıkarıldı), kıssa doğrudan başlar.
+- Paylaşım her gün 18:00. Videolar kullanıcı komut verince üretilir.
+
+- ANLATICI SESİ SABİT (kullanıcı onayladı, 10.12): Higgsfield elevenlabs_v4, preset ses "Arthur"
+  voice_id 30fc8796-ceb6-4a66-b3a7-4a145ef7f346, stability/similarity varsayılan (gönderilmez).
+  Metin cümle cümle dialogue satırlarına bölünür, duraklama için "..." kullanılır. Ses ve ayarlar değiştirilmez.
+- Müzik: ney + bağlama, sessiz alt ton (elevenlabs_music_v2, ses seviyesi 0.16). Montaj: Higgsfield sandbox ~/tas/tools/montaj.py.
+
+## Öneriler (henüz onaylanmadı)
+- Her bölüm ayrı kıssa, 40-50 sn.
+- Kapanış: "Taşlar da konuşur... duymasını bilene."
+- Peygamberler ve sahabe taş karakter olarak gösterilmez.
+- Kaynağı kesin olmayan kıssa "rivayet edilir ki" ya da "anlatılır ki" diye başlar.
+- Bölümler: Eşik, Yoldaki Taş, Damla (İbn Hacer), Üç Taş Ustası, Çatlak Testi
