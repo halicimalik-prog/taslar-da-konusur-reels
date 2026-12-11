@@ -1,0 +1,17 @@
+{
+  "id": "002",
+  "no": 2,
+  "title": "Eşik",
+  "sahneler": [
+    {"n": 1, "anlatim": "Köyün en zengini, bir gece en fakirin kapısını çaldı. Borç istemeye gelmişti."},
+    {"n": 2, "anlatim": "Fakir adam şaşırdı: \"Benim neyim var ki size vereyim?\""},
+    {"n": 3, "anlatim": "Tüccar başını eğdi: \"Hastalandığımda, servetim için gelenlerin hiçbiri yoktu.\""},
+    {"n": 4, "anlatim": "\"Bir tas çorbayla gelen tek kişi sendin. Ben senden para değil... dostluk istemeye geldim.\""},
+    {"n": 5, "anlatim": "Fakir adam sofrasında ona yer açtı. Zengin, servetinin satın alamadığı şeyi o gece buldu."},
+    {"n": 6, "anlatim": "Zenginlik cebindeki parayla ölçülür. İnsanlık ise, zor gününde yanında kalanlarla. Taşlar da konuşur... duymasını bilene."}
+  ],
+  "caption": "Eşik 🪨\n\nKöyün en zengini, bir gece en fakirin kapısını çaldı. Borç istemeye gelmişti...\nAma istediği para değildi.\n\nZor gününde kapını çalan biri oldu mu? Onu etiketle 👇\n\n📌 Her gün 18.00'de yeni bir kıssa\nTaşlar da konuşur... duymasını bilene.",
+  "hashtags": ["#taslardakonusur", "#kıssa", "#hikaye", "#ibretlikhikayeler", "#nasihat", "#dostluk", "#vefa", "#anadolu", "#hikayeler", "#reels", "#kesfet", "#yapayzeka"],
+  "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MKPOmF7ngIMr8HhG8X5MT58qef/934ecab5-73bb-4888-bde9-3f59c1be7ca8.mp4",
+  "higgsfield": {"media_id": "934ecab5-73bb-4888-bde9-3f59c1be7ca8", "anlatici_ses": "Arthur (30fc8796-ceb6-4a66-b3a7-4a145ef7f346)", "muzik": "ep1 müziği (2a94c149-b430-4cae-aa8a-8a5814c608ad)", "montaj": "Higgsfield sandbox ~/tas/tools/montaj.py, ~/tas/ep2"}
+}
