@@ -42,7 +42,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_USERNAME: ${{ vars.IG_USERNAME }}
+      IG_USERNAME: ${{ vars.IG_USERNAME || 'taslardakonusur' }}
     steps:
       - uses: actions/checkout@v4
       - name: ffmpeg
@@ -120,7 +120,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-      IG_USERNAME: ${{ vars.IG_USERNAME }}
+      IG_USERNAME: ${{ vars.IG_USERNAME || 'taslardakonusur' }}
     steps:
       - uses: actions/checkout@v4
       - name: Vakit hâlâ boş mu (eşzamanlı çalıştırmaya karşı)
