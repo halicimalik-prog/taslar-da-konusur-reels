@@ -1,6 +1,7 @@
 # Taşlar da Konuşur: kanal notları
 
 ## Kullanıcının kararları
+- 13.12: Bölümler sırayla her gün 18:00'de paylaşılır, kullanıcıya sormaya gerek yok. Stokta en az 2 bölüm tutulur.
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
 - Sabit açılış cümlesi yok ("Ben taşım..." cümlesi çıkarıldı), kıssa doğrudan başlar.
@@ -16,4 +17,4 @@
 - Kapanış: "Taşlar da konuşur... duymasını bilene."
 - Peygamberler ve sahabe taş karakter olarak gösterilmez.
 - Kaynağı kesin olmayan kıssa "rivayet edilir ki" ya da "anlatılır ki" diye başlar.
-- Bölümler: Eşik, Yoldaki Taş, Damla (İbn Hacer), Üç Taş Ustası, Çatlak Testi
+- Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla. Sıradaki: Üç Taş Ustası, Çatlak Testi
