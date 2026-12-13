@@ -1,6 +1,7 @@
 # Taşlar da Konuşur: kanal notları
 
 ## Kullanıcının kararları
+- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 kredi.
 - 13.12: Bölümler sırayla her gün 18:00'de paylaşılır, kullanıcıya sormaya gerek yok. Stokta en az 2 bölüm tutulur.
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
