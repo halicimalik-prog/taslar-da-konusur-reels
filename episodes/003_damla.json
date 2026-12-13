@@ -1,0 +1,18 @@
+{
+  "id": "003",
+  "no": 3,
+  "title": "Damla",
+  "sahneler": [
+    {"n": 1, "anlatim": "Rivayet edilir ki, genç bir talebe vardı. Ne kadar çalışsa da dersleri aklında tutamıyordu."},
+    {"n": 2, "anlatim": "Bir gün, \"Benden âlim olmaz\" dedi. Kitaplarını toplayıp medreseden ayrıldı."},
+    {"n": 3, "anlatim": "Yolda yağmur bastırdı. Bir kayanın altına sığındı."},
+    {"n": 4, "anlatim": "Gözü, damlaların düştüğü taşa takıldı. Yumuşacık su... sert taşı delmişti."},
+    {"n": 5, "anlatim": "\"Su taşı delebiliyorsa,\" dedi, \"ilim de benim kalbime işler.\""},
+    {"n": 6, "anlatim": "Geri döndü. Yıllarca sabırla çalıştı. Ve zamanının büyük âlimlerinden biri oldu. Adı... İbn Hacer."},
+    {"n": 7, "anlatim": "Damla, taşı kuvvetiyle değil, sürekliliğiyle deler. Taşlar da konuşur... duymasını bilene."}
+  ],
+  "caption": "Damla 💧🪨\n\n\"Benden âlim olmaz\" deyip medreseyi bırakan genç bir talebe...\nYağmurda sığındığı kayanın altında, hayatını değiştiren bir şey gördü.\n\nSen hiç vazgeçmek üzereyken devam ettin mi? 👇 Yorumlara yaz.\n\n📌 Her gün 18.00'de yeni bir kıssa\nTaşlar da konuşur... duymasını bilene.\n\n(Halk arasında anlatılan bir rivayettir.)",
+  "hashtags": ["#taslardakonusur", "#kıssa", "#hikaye", "#ibretlikhikayeler", "#nasihat", "#sabır", "#ilim", "#ibnhacer", "#hikayeler", "#reels", "#kesfet", "#yapayzeka"],
+  "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MKPOmF7ngIMr8HhG8X5MT58qef/8e55042f-fc2e-4d60-93aa-e96099faac71.mp4",
+  "higgsfield": {"media_id": "8e55042f-fc2e-4d60-93aa-e96099faac71", "anlatici_ses": "Arthur (30fc8796-ceb6-4a66-b3a7-4a145ef7f346)", "muzik": "ep1 müziği", "montaj": "Higgsfield sandbox ~/tas/tools/montaj.py, ~/tas/ep3"}
+}
