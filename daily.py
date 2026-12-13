@@ -295,6 +295,36 @@ def k_publish(a):
     return 0
 
 
+YT_KAYIT = KOK / "state" / "youtube.json"
+
+
+def k_youtube(a):
+    """Instagram'a paylaşılan bölümü YouTube Shorts'a yükler (her bölüm bir kez)."""
+    import youtube
+
+    liste = json.loads(YT_KAYIT.read_text(encoding="utf-8")) if YT_KAYIT.exists() else []
+    if any(k["id"] == a.id for k in liste):
+        print(f"{a.id} zaten YouTube'da, atlandı.")
+        return 0
+    b = bolum(a.id)
+    if not b:
+        raise RuntimeError(f"bölüm yok: {a.id}")
+    WORK.mkdir(exist_ok=True)
+    gh("release", "download", f"hazir-{a.id}", "--pattern", "video.mp4", "--dir", str(WORK), "--clobber", check=True)
+    baslik = f"{b['title']} | Taşlar da Konuşur #shorts"
+    etiketler = " ".join(h if h.startswith("#") else f"#{h}" for h in b["hashtags"][:12])
+    aciklama = f"{b['caption'].strip()}\n\n{etiketler} #shorts\n\n{YZ_NOTU}"
+    gizlilik = os.environ.get("YT_PRIVACY") or "public"
+    vid_id = youtube.yukle(str(WORK / "video.mp4"), baslik, aciklama, b["hashtags"], gizlilik)
+    simdi = saat_kapisi.simdi()
+    liste.append({"id": a.id, "tarih": simdi.strftime("%Y-%m-%d"), "saat": simdi.strftime("%H:%M"),
+                  "video_id": vid_id, "gizlilik": gizlilik, "url": f"https://youtube.com/shorts/{vid_id}"})
+    YT_KAYIT.parent.mkdir(parents=True, exist_ok=True)
+    YT_KAYIT.write_text(json.dumps(liste, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("YOUTUBE:", f"https://youtube.com/shorts/{vid_id}", f"({gizlilik})")
+    return 0
+
+
 def k_temizle(a):
     tag = f"hazir-{a.id}"
     if release(tag):
@@ -309,7 +339,7 @@ def main():
     s.add_parser("dogrula").set_defaults(f=k_dogrula)
     s.add_parser("status").set_defaults(f=k_status)
     s.add_parser("pick-prepare").set_defaults(f=k_pick_prepare)
-    for ad, f in (("build", k_build), ("caption", k_caption), ("temizle", k_temizle), ("prompt", k_prompt)):
+    for ad, f in (("build", k_build), ("caption", k_caption), ("temizle", k_temizle), ("prompt", k_prompt), ("youtube", k_youtube)):
         p = s.add_parser(ad)
         p.add_argument("id")
         p.set_defaults(f=f)

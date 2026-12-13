@@ -43,6 +43,10 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USERNAME: ${{ vars.IG_USERNAME || 'taslardakonusur' }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}
     steps:
       - uses: actions/checkout@v4
       - name: ffmpeg
@@ -62,6 +66,9 @@ jobs:
         run: python3 saat_kapisi.py
       - name: Instagram hesabı ve kota (paylaşım YAPMAZ)
         run: python3 publisher.py test
+      - name: YouTube bağlantısı (yükleme YAPMAZ)
+        if: env.YT_REFRESH_TOKEN != ''
+        run: python3 youtube.py test
 
   hazirla:
     if: ${{ (((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'hazirla' || ((github.event_name == 'workflow_dispatch' && inputs.gorev) || (github.event_name == 'push' && 'hazirla') || (github.event.schedule == '11,41 * * * *' && 'nabiz') || (github.event.schedule == '17 5 1,15 * *' && 'token-yenile') || 'paylas') == 'hazirla') }}
@@ -121,6 +128,10 @@ jobs:
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USERNAME: ${{ vars.IG_USERNAME || 'taslardakonusur' }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_PRIVACY: ${{ vars.YT_PRIVACY }}
     steps:
       - uses: actions/checkout@v4
       - name: Vakit hâlâ boş mu (eşzamanlı çalıştırmaya karşı)
@@ -158,6 +169,20 @@ jobs:
             sleep 5
           done
           echo "push başarısız; kayıt Release notunda duruyor, sonraki çalıştırmada onarılacak" >&2
+          exit 1
+      - name: YouTube Shorts'a yükle (hata olursa Instagram etkilenmez)
+        if: always() && steps.yayin.outputs.id != '' && env.YT_REFRESH_TOKEN != ''
+        continue-on-error: true
+        run: |
+          python3 daily.py youtube "${{ steps.yayin.outputs.id }}"
+          git config user.name "hikaye-robot"
+          git config user.email "hikaye-robot@users.noreply.github.com"
+          git add state/youtube.json
+          git commit -m "YouTube'a yüklendi: ${{ steps.yayin.outputs.id }}" || exit 0
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep 5
+          done
           exit 1
       - name: Paylaşılan videonun Release'ini sil
         if: steps.yayin.outputs.id != ''
