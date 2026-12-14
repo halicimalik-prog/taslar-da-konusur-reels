@@ -42,6 +42,14 @@ for k, (sc, text) in enumerate(spec['sentences']):
         a = times[-1][3] if times else 0.0; b = a + 1.0
     times.append((sc, text, a, b))
 print('kelime:', len(words), 'eşlenen:', len(eslesen), '/', len(sw))
+# SES KONTROLÜ: senaryoyla birebir uyuşmayan her kelimeyi göster
+hatalar = []
+for tag, i1, i2, j1, j2 in sm.get_opcodes():
+    if tag != 'equal':
+        hatalar.append(f"senaryo: {' '.join(x[1] for x in sw[i1:i2]) or '-'}  |  ses: {' '.join(ww[j1:j2]) or '-'}")
+if hatalar:
+    print('UYARI - sesle senaryo uyuşmuyor (kulakla kontrol et, Whisper yanılmış olabilir):')
+    for h in hatalar: print('   ', h)
 # sahne sınırları
 scenes = sorted({t[0] for t in times})
 start = {s: min(t[2] for t in times if t[0]==s) for s in scenes}
