@@ -54,7 +54,7 @@ jobs:
         run: |
           command -v ffmpeg && exit 0
           timeout 240 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
-          curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp
+          timeout 60 bash -c 'curl -fsSL https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp' || exit 0
           sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/
       - name: Birim testleri
         run: python3 -m unittest discover -s tests
@@ -147,10 +147,10 @@ jobs:
       - name: ffmpeg (yalnızca yeniden kodlama yedeği)
         if: steps.tekrar.outputs.devam == 'true'
         continue-on-error: true
-        timeout-minutes: 8
+        timeout-minutes: 2
         run: |
           command -v ffmpeg && exit 0
-          timeout 240 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
+          timeout 50 bash -c 'sudo apt-get install -y -qq --no-install-recommends ffmpeg' && exit 0
           curl -fsSL --retry 3 https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz | tar -xJ -C /tmp
           sudo cp /tmp/ffmpeg-*-static/ffmpeg /tmp/ffmpeg-*-static/ffprobe /usr/local/bin/
       - name: Paylaş
