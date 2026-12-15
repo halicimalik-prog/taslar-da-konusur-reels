@@ -1,6 +1,15 @@
 # Taşlar da Konuşur: kanal notları
 
 ## Kullanıcının kararları
+- 15.12 KISSA SEÇİMİ VE METİN: Sadece en güçlü kıssaları seç; insanlar kaydırıp geçmesin.
+  Üretmeden önce metni İKİ KEZ izleyici gözüyle oku ve puanla (1-10), 8 altıysa yeniden yaz ya da başka kıssa seç:
+  1) İlk cümle (ilk 2-3 sn) merak uyandırıyor mu? Kıssa "ne olacak?" sorusuyla açılmalı.
+  2) Ortada bir düğüm/sürpriz var mı? (beklenmeyen cevap, ters köşe, sır)
+  3) Sonda duygusal ya da "vay be" dedirten bir çözüm var mı, ders tek cümlede mi?
+  4) Gereksiz kelime var mı? 40-48 sn'yi geçmesin, cümleler kısa ve sesli okununca akıcı olsun.
+  5) Ben olsam sonuna kadar izler miydim, birine gönderir miydim? Hayırsa üretme.
+- 15.12 PAYLAŞIM TAKİBİ: Her gün 18:00 paylaşımı saatinde kontrol edilir (18:10 civarı).
+  Paylaşılmadıysa nedeni bulunur, gerekirse 'paylas' elle tetiklenir; kullanıcıya her gün linkle kısa bilgi verilir.
 - 14.12 SES KONTROLÜ ZORUNLU: Kullanıcı videoları tek tek dinlemiyor, kontrolü bize bırakıyor.
   Sıra: önce SADECE anlatıcı sesi üret → Whisper ile kelime kelime karşılaştır → TEK BİR fark varsa
   "Whisper yanılmıştır" deme; o cümleyi değiştir (ör. "Eve vardığında" → "Eve döndüğünde",
