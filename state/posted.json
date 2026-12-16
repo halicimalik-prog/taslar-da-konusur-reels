@@ -22,5 +22,14 @@
     "slot": "18:00",
     "media_id": "18129561541910091",
     "permalink": "https://www.instagram.com/reel/Dg-Uv0WSqet/"
+  },
+  {
+    "id": "004",
+    "tarih": "2026-12-16",
+    "saat": "manuel",
+    "slot": "18:00",
+    "media_id": null,
+    "permalink": null,
+    "not": "Meta API engeli nedeniyle kullanıcı elle paylaştı"
   }
 ]
