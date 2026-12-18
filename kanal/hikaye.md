@@ -21,7 +21,10 @@
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
 - Sabit açılış cümlesi yok ("Ben taşım..." cümlesi çıkarıldı), kıssa doğrudan başlar.
-- Paylaşım her gün 18:00. Videolar kullanıcı komut verince üretilir.
+- Paylaşım her gün 18:00.
+- 18.12 KULLANICI KARARI: Bölümleri SORMADAN üret. Stokta her zaman en az 1 (tercihen 2) hazır bölüm olsun.
+  Kıssaları sırayla seç (önerilen liste sırası), kullanıcıya onay için sorma; sadece bitince kredi + indirme linki bildir.
+  Sıradaki liste: 006 Kuyudaki Eşek, 007 Ceviz Fidanı, 008 Cennetten Köşk, 009 Tuz ve Göl, 010 Çitteki Çiviler.
 
 - ANLATICI SESİ SABİT (kullanıcı onayladı, 10.12): Higgsfield elevenlabs_v4, preset ses "Arthur"
   voice_id 30fc8796-ceb6-4a66-b3a7-4a145ef7f346, stability/similarity varsayılan (gönderilmez).
