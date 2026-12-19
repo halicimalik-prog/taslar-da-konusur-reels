@@ -8,6 +8,12 @@
   3) Sonda duygusal ya da "vay be" dedirten bir çözüm var mı, ders tek cümlede mi?
   4) Gereksiz kelime var mı? 40-48 sn'yi geçmesin, cümleler kısa ve sesli okununca akıcı olsun.
   5) Ben olsam sonuna kadar izler miydim, birine gönderir miydim? Hayırsa üretme.
+- 19.12 SEÇİCİLİK (kullanıcı: "rakipler çok güçlü, izleyen kilitlensin, anlamlı ve hayatın içinden olsun"):
+  Her seferinde birkaç aday yaz, süzgeçten geçir, sadece 9/10 ve üstünü üret. Süzgeç: ilk cümle kanca (ilk 2 sn "ne oldu?"),
+  hayatın içinden (aile, anne-baba, evlat, komşu; izleyen kendini görsün), gerçek ters köşe, kısa ve paylaşılır son cümle.
+  Çok bilinen/sürprizsiz hikâye üretme (Tuz ve Göl, Çitteki Çiviler elendi).
+  SIRA: hayattan bir hikâye ↔ kıssa dönüşümlü (kullanıcı "Karga gibi ama arada kıssa da" dedi).
+  Kuyruk: 008 Karga (hayattan, onaylı) → 009 kıssa (Cennetten Köşk'ü güçlü kanca ile yeniden yaz ya da daha iyi kıssa) → 010 Bir Bardak Süt (hayattan) → ...
 - 15.12 PAYLAŞIM TAKİBİ: Her gün 18:00 paylaşımı saatinde kontrol edilir (18:10 civarı).
   Paylaşılmadıysa nedeni bulunur, gerekirse 'paylas' elle tetiklenir; kullanıcıya her gün linkle kısa bilgi verilir.
 - 14.12 SES KONTROLÜ ZORUNLU: Kullanıcı videoları tek tek dinlemiyor, kontrolü bize bırakıyor.
