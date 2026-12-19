@@ -16,7 +16,7 @@
   yutulabilecek kısa kelimeleri kaçın) ve sesi yeniden üret. Ses temiz olmadan görsel/video üretme.
   Senaryoyu yazarken her kelimeyi yazım hatası için ayrıca oku. (Hata örnekleri: 004'te "buşturdu",
   005'te "Ev vardığında" yayına girdi; kullanıcı yeniden üretilmesin dedi.)
-- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 39,06 (ses 2 kez, 1 görsel yenilendi) kredi.
+- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 37,56 (ses 2 kez, 1 görsel yenilendi) kredi.
 - 13.12: Bölümler sırayla her gün 18:00'de paylaşılır, kullanıcıya sormaya gerek yok. Stokta en az 2 bölüm tutulur.
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
