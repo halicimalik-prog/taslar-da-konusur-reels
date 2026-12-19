@@ -36,4 +36,4 @@
 - Kapanış: "Taşlar da konuşur... duymasını bilene."
 - Peygamberler ve sahabe taş karakter olarak gösterilmez.
 - Kaynağı kesin olmayan kıssa "rivayet edilir ki" ya da "anlatılır ki" diye başlar.
-- Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla, 004 Üç Taş Ustası, 005 Çatlak Testi. Sıradaki: yeni kıssa seç
+- Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla, 004 Üç Taş Ustası, 005 Çatlak Testi, 006 Kuyudaki Eşek. Sıradaki: yeni kıssa seç
