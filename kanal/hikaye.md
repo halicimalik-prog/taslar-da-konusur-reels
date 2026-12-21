@@ -24,7 +24,7 @@
   aynı sesi Whisper MEDIUM ile ikinci kez kontrol et; medium da birebir duyuyorsa ses temizdir. Farklı kelime duyuyorsa yeniden üret.
   Senaryoyu yazarken her kelimeyi yazım hatası için ayrıca oku. (Hata örnekleri: 004'te "buşturdu",
   005'te "Ev vardığında" yayına girdi; kullanıcı yeniden üretilmesin dedi.)
-- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 37,56 (ses 2 kez, 1 görsel yenilendi) · 008 45,59 (ses 3 kez, 2 görsel + 1 klip yenilendi) · 009 41,06 (ses 2 kez, yazım hatası nedeniyle) kredi.
+- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 37,56 (ses 2 kez, 1 görsel yenilendi) · 008 45,59 (ses 3 kez, 2 görsel + 1 klip yenilendi) · 009 41,98 (ses 2 kez, yazım hatası nedeniyle) kredi.
 - 13.12: Bölümler sırayla her gün 18:00'de paylaşılır, kullanıcıya sormaya gerek yok. Stokta en az 2 bölüm tutulur.
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
