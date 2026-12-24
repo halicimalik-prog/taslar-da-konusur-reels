@@ -14,7 +14,7 @@
   Görsellerde okunabilir yazı (özellikle İngilizce) olmasın; varsa görseli yenile.
   Çok bilinen/sürprizsiz hikâye üretme (Tuz ve Göl, Çitteki Çiviler elendi).
   SIRA: hayattan bir hikâye ↔ kıssa dönüşümlü (kullanıcı "Karga gibi ama arada kıssa da" dedi).
-  Kuyruk: 008 Karga ÜRETİLDİ → 009 Cennetten Köşk ÜRETİLDİ → 010 Bir Bardak Süt ÜRETİLDİ → 011 Bir Bardak Su ÜRETİLDİ → 012 hayattan → ...
+  Kuyruk: 008 Karga ÜRETİLDİ → 009 Cennetten Köşk ÜRETİLDİ → 010 Bir Bardak Süt ÜRETİLDİ → 011 Bir Bardak Su ÜRETİLDİ → 012 Ben Tokum ÜRETİLDİ → 013 kıssa → ...
 - 15.12 PAYLAŞIM TAKİBİ: Her gün 18:00 paylaşımı saatinde kontrol edilir (18:10 civarı).
   Paylaşılmadıysa nedeni bulunur, gerekirse 'paylas' elle tetiklenir; kullanıcıya her gün linkle kısa bilgi verilir.
 - 14.12 SES KONTROLÜ ZORUNLU: Kullanıcı videoları tek tek dinlemiyor, kontrolü bize bırakıyor.
@@ -25,7 +25,7 @@
   aynı sesi Whisper MEDIUM ile ikinci kez kontrol et; medium da birebir duyuyorsa ses temizdir. Farklı kelime duyuyorsa yeniden üret.
   Senaryoyu yazarken her kelimeyi yazım hatası için ayrıca oku. (Hata örnekleri: 004'te "buşturdu",
   005'te "Ev vardığında" yayına girdi; kullanıcı yeniden üretilmesin dedi.)
-- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 37,56 (ses 2 kez, 1 görsel yenilendi) · 008 45,59 (ses 3 kez, 2 görsel + 1 klip yenilendi) · 009 41,98 (ses 2 kez, yazım hatası nedeniyle) · 010 40,22 (1 görsel yenilendi: İngilizce yazı) · 011 46,94 (9 sahne, ses 2 kez) kredi.
+- Her video bitince kullanıcıya o bölümün harcadığı krediyi yaz (Higgsfield transactions'tan topla). Kayıt: 001 36,78 · 002 29,53 · 003 34,03 · 004 36,56 (ses bir kez yenilendi) · 005 34,03 · 006 41,06 (ses 2 kez) · 007 37,56 (ses 2 kez, 1 görsel yenilendi) · 008 45,59 (ses 3 kez, 2 görsel + 1 klip yenilendi) · 009 41,98 (ses 2 kez, yazım hatası nedeniyle) · 010 40,22 (1 görsel yenilendi: İngilizce yazı) · 011 46,94 (9 sahne, ses 2 kez) · 012 44,26 (9 sahne, 1 görsel yenilendi) kredi.
 - 13.12: Bölümler sırayla her gün 18:00'de paylaşılır, kullanıcıya sormaya gerek yok. Stokta en az 2 bölüm tutulur.
 - Kanal kıssa anlatır. Karakterler bölüme göre değişebilir.
 - Bütün karakterler onaylanan taş dede görselindeki gibi taştan olur (referans: karakterler.json).
@@ -45,4 +45,4 @@
 - Kapanış: "Taşlar da konuşur... duymasını bilene."
 - Peygamberler ve sahabe taş karakter olarak gösterilmez.
 - Kaynağı kesin olmayan kıssa "rivayet edilir ki" ya da "anlatılır ki" diye başlar.
-- Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla, 004 Üç Taş Ustası, 005 Çatlak Testi, 006 Kuyudaki Eşek, 007 Ceviz Fidanı, 008 Karga, 009 Cennetten Köşk, 010 Bir Bardak Süt, 011 Bir Bardak Su. Sıradaki: yeni kıssa seç
+- Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla, 004 Üç Taş Ustası, 005 Çatlak Testi, 006 Kuyudaki Eşek, 007 Ceviz Fidanı, 008 Karga, 009 Cennetten Köşk, 010 Bir Bardak Süt, 011 Bir Bardak Su, 012 Ben Tokum. Sıradaki: yeni kıssa seç
