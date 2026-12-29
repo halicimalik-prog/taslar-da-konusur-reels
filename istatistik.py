@@ -66,6 +66,23 @@ def main():
 
     if ilk_hata:
         print("INSIGHTS HATASI (ilk):", ilk_hata.replace(os.environ.get("IG_ACCESS_TOKEN", "x") or "x", "***"))
+    # RAKİPLER (kanal/rakipler.txt): business_discovery ile herkese açık sayılar, SADECE OKUR
+    sonuc["rakipler"] = {}
+    if os.path.exists("kanal/rakipler.txt"):
+        for ad in [x.strip().lstrip("@") for x in open("kanal/rakipler.txt", encoding="utf-8") if x.strip()]:
+            alan = (f"business_discovery.username({ad}){{username,followers_count,media_count,"
+                    "media.limit(25){caption,like_count,comments_count,timestamp,media_product_type,permalink}}")
+            r, h = guvenli(y._get, y.uid, fields=alan)
+            if h:
+                print(f"RAKİP @{ad} OKUNAMADI:", h.replace(os.environ.get("IG_ACCESS_TOKEN", "x") or "x", "***"))
+                continue
+            bd = r.get("business_discovery", {})
+            print(f"RAKİP @{ad} | takipçi {bd.get('followers_count')} | gönderi {bd.get('media_count')}")
+            sonuc["rakipler"][ad] = bd
+            for m in bd.get("media", {}).get("data", []):
+                cap = (m.get("caption") or "").replace("\n", " ")[:160]
+                print(f"RAKİP {m.get('timestamp','')[:10]} | {m.get('media_product_type')} | beğeni {m.get('like_count')} | "
+                      f"yorum {m.get('comments_count')} | {m.get('permalink')} | {cap}")
     os.makedirs("state", exist_ok=True)
     with open("state/istatistik.json", "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1)
