@@ -37,11 +37,13 @@ def main():
         return 1
 
     sonuc = {"hesap": hesap, "gonderiler": []}
+    ilk_hata = None
     for m in liste.get("data", []):
         baslik = (m.get("caption") or "").split("\n")[0][:40]
         degerler = {}
         ins, hata = guvenli(y._get, f"{m['id']}/insights", metric=",".join(METRIKLER))
         if hata:
+            ilk_hata = ilk_hata or hata
             # bazı metrikler eski gönderilerde yok: tek tek dene
             for met in METRIKLER:
                 r, h = guvenli(y._get, f"{m['id']}/insights", metric=met)
@@ -62,6 +64,8 @@ def main():
               f"beğeni {kayit['begeni']} | yorum {kayit['yorum']} | paylaşım {degerler.get('shares','?')} | "
               f"kaydetme {degerler.get('saved','?')} | ort.izleme {ort}")
 
+    if ilk_hata:
+        print("INSIGHTS HATASI (ilk):", ilk_hata.replace(os.environ.get("IG_ACCESS_TOKEN", "x") or "x", "***"))
     os.makedirs("state", exist_ok=True)
     with open("state/istatistik.json", "w", encoding="utf-8") as f:
         json.dump(sonuc, f, ensure_ascii=False, indent=1)
