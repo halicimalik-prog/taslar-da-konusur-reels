@@ -103,7 +103,7 @@ def kaynak_var_mi(bid):
 
 def aciklama(b):
     govde = b["caption"].strip()
-    etiketler = " ".join(h if h.startswith("#") else f"#{h}" for h in b["hashtags"][:30])
+    etiketler = " ".join(h if h.startswith("#") else f"#{h}" for h in b["hashtags"][:5])  # Instagram sınırı: gönderi başına 5 etiket
     metin = f"{govde}\n\n{etiketler}\n\n{YZ_NOTU}"
     return metin[:2200]
 
