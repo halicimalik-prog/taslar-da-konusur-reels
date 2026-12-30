@@ -66,6 +66,24 @@ for s, a, b in bounds:
          f"setpts={f:.4f}*PTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,format=yuv420p",
          '-t',f'{d:.3f}','-an','-c:v','libx264','-preset','veryfast','-crf','19',f'p{s}.mp4'])
     parts.append(f'p{s}.mp4'); print(f'sahne {s}: {a:.2f}-{b:.2f} ({d:.2f} sn, yavaşlatma x{f:.2f})')
+# ÖN GÖSTERİM (spec "on": {"sahne": n, "metin": "..."}): o sözün görüntüsü+sesi başa eklenir, karartmasız kesme
+off = 0.0; SES = 'voice.mp3'; on = spec.get('on')
+if on:
+    hedef = [norm(w) for w in on['metin'].split() if norm(w)]
+    kel = [x[1] for x in sw]
+    i0 = next(i for i in range(len(kel)) if kel[i:i+len(hedef)] == hedef and spec['sentences'][sw[i][0]][0] == on['sahne'])
+    bul = [eslesen[i] for i in range(i0, i0+len(hedef)) if i in eslesen]
+    oa = max(words[min(bul)].start - 0.06, 0); ob = words[max(bul)].end + 0.12
+    if 'bas' in on: oa = on['bas']
+    if 'son' in on: ob = on['son']
+    off = round((ob - oa) * 30) / 30; ob = oa + off
+    sb = next(a for s, a, b in bounds if s == on['sahne'])
+    run(['ffmpeg','-y','-loglevel','error','-ss',f'{oa-sb:.3f}','-i',f"p{on['sahne']}.mp4",'-t',f'{off:.3f}','-an','-c:v','libx264','-preset','veryfast','-crf','19','-r','30','-pix_fmt','yuv420p','p0.mp4'])
+    run(['ffmpeg','-y','-loglevel','error','-i','voice.mp3','-filter_complex',
+         f'[0:a]asplit[x][y];[x]atrim={oa:.3f}:{ob:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.03,afade=t=out:st={off-0.08:.3f}:d=0.08[a];[y]asetpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=0:a=1[o]','-map','[o]','ses_on.wav'])
+    parts.insert(0, 'p0.mp4'); SES = 'ses_on.wav'
+    times = [(s, t, a+off, b+off) for s, t, a, b in times]; V += off
+    print(f'ön gösterim: {oa:.2f}-{ob:.2f} ({off:.2f} sn)')
 open('list.txt','w').write(''.join(f"file '{p}'\n" for p in parts))
 run(['ffmpeg','-y','-loglevel','error','-f','concat','-safe','0','-i','list.txt','-c','copy','video.mp4'])
 T = dur('video.mp4')
@@ -87,8 +105,9 @@ Style: Son,DejaVu Serif,70,&H0080D8F0,&H00FFFFFF,&H00101010,&H96000000,1,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-ass += f"Dialogue: 1,{ts(0)},{ts(3.0)},Baslik,,0,0,0,,{{\\fad(300,400)}}{spec['title']}\n"
-ass += f"Dialogue: 1,{ts(0)},{ts(3.0)},Kanal,,0,0,0,,{{\\fad(300,400)}}Taşlar da Konuşur\n"
+ass += f"Dialogue: 1,{ts(off)},{ts(off+3.0)},Baslik,,0,0,0,,{{\\fad(300,400)}}{spec['title']}\n"
+ass += f"Dialogue: 1,{ts(off)},{ts(off+3.0)},Kanal,,0,0,0,,{{\\fad(300,400)}}Taşlar da Konuşur\n"
+if on: ass += f"Dialogue: 0,{ts(0)},{ts(off)},Alt,,0,0,0,,{esc(on.get('yazi', on['metin']))}\n"
 for k,(sc,text,a,b) in enumerate(times):
     nxt = times[k+1][2] if k+1 < len(times) else T
     # uzun cümleyi iki satıra böl
@@ -99,7 +118,7 @@ for k,(sc,text,a,b) in enumerate(times):
     ass += f"Dialogue: 0,{ts(a-0.05)},{ts(min(b+0.4,nxt-0.02))},Alt,,0,0,0,,{esc(text)}\n"
 ass += f"Dialogue: 1,{ts(V+0.1)},{ts(T)},Son,,0,0,0,,{{\\fad(300,0)}}{esc(spec['end'])}\n"
 open('subs.ass','w',encoding='utf-8').write(ass)
-run(['ffmpeg','-y','-loglevel','error','-i','video.mp4','-i','voice.mp3','-i','music.mp3','-filter_complex',
+run(['ffmpeg','-y','-loglevel','error','-i','video.mp4','-i',SES,'-i','music.mp3','-filter_complex',
      f"[1:a]aresample=48000,apad[v];[2:a]aresample=48000,volume=0.16,afade=t=in:d=1.5,afade=t=out:st={T-2.5:.2f}:d=2.5[m];"
      f"[v][m]amix=inputs=2:duration=first:normalize=0,atrim=0:{T:.3f},loudnorm=I=-15:TP=-1.5[a];"
      f"[0:v]ass=subs.ass,fade=t=out:st={T-0.6:.2f}:d=0.6[vv]",
