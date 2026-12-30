@@ -12,4 +12,4 @@ Son kare yazısı: "Helal lokmanın meyvesi, hayırlı evlattır." Açıklamaya 
 8. Kitap okuyan küçük çocuk (yüzü uzaktan/arkadan). ANLATICI: O yuvada bir çocuk büyüdü. Dünya onu İmam-ı Azam diye tanıdı. Taşlar da konuşur... duymasını bilene.
 
 ## Açılış ön gösterimi (30.12, kullanıcı fikri)
-İlk 2-3 sn: 4. sahnenin klibi + sesi (BAHÇIVAN: "Gözleri kör, kulakları sağır, dili lal.") → kısa kararma → 1. sahne. Yeni üretim yok, aynı klip/ses kullanılır (0 kredi). Ters köşeyi (6-7. sahne) ASLA önden gösterme. Montaj.py bunu şu an desteklemiyor; eklenecek.
+İlk 2-3 sn: 4. sahnenin klibi + sesi (BAHÇIVAN: "Gözleri kör, kulakları sağır, dili lal.") → KARARTMA YOK, doğrudan kesmeyle 1. sahne. Yeni üretim yok, aynı klip/ses kullanılır (0 kredi). Ters köşeyi (6-7. sahne) ASLA önden gösterme. Montaj.py bunu şu an desteklemiyor; eklenecek.

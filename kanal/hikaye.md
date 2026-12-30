@@ -51,3 +51,4 @@
 
 - 30.12 (kullanıcı): "fazla anne baba paylaştık" → anne/baba bölümleri art arda gelmesin, aralarına başka tema (kıssa, komşu, kul hakkı, dostluk, vefa) koy. Yayın sırası bölüm JSON'undaki "sira" alanıyla değişir (016 → 017'den sonra).
 - 30.12 rakip incelemesi (@kukladanhikayeler "İmtihan", 177 bin beğeni): karşılıklı diyalog, ortada açılan merak sorusu, cevap son sahnede, gönderilecek tek cümlelik final. 018 "Bir Isırık Elma" (Sabit / İmam-ı Azam rivayeti) kendi metnimizle, karakter sesleriyle, 60-75 sn denenecek; rakibin diyalog/kurgu/görseli kopyalanmaz.
+- 30.12 (kullanıcı) ÖN GÖSTERİM: 018'den itibaren HER bölüm, en can alıcı sahneden 2-3 sn'lik ön gösterimle açılır; ekran KARARTILMAZ, doğrudan kesmeyle 1. sahneye geçilir. Bölümün kendi klibi/sesi kullanılır (ek kredi yok). Ters köşe/final önden gösterilmez.
