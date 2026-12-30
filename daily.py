@@ -60,6 +60,8 @@ def bolumler():
         b = json.loads(yol.read_text(encoding="utf-8"))
         b["_dosya"] = yol.name
         out.append(b)
+    # isteğe bağlı "sira": yayın sırasını dosya numarasından bağımsız değiştirir (yoksa id)
+    out.sort(key=lambda b: (float(b.get("sira", b["id"])), b["_dosya"]))
     return out
 
 

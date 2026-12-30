@@ -48,3 +48,6 @@
 - Peygamberler ve sahabe taş karakter olarak gösterilmez.
 - Kaynağı kesin olmayan kıssa "rivayet edilir ki" ya da "anlatılır ki" diye başlar.
 - Yapılan: 001 Yoldaki Taş, 002 Eşik, 003 Damla, 004 Üç Taş Ustası, 005 Çatlak Testi, 006 Kuyudaki Eşek, 007 Ceviz Fidanı, 008 Karga, 009 Cennetten Köşk, 010 Bir Bardak Süt, 011 Bir Bardak Su, 012 Ben Tokum, 013 Damdaki Deve, 014 Annemin Gözü, 015 Veysel'in Sözü, 016 Babamın Ayakkabıları, 017 Gitmeyen Hacı. Sıradaki: yeni kıssa seç
+
+- 30.12 (kullanıcı): "fazla anne baba paylaştık" → anne/baba bölümleri art arda gelmesin, aralarına başka tema (kıssa, komşu, kul hakkı, dostluk, vefa) koy. Yayın sırası bölüm JSON'undaki "sira" alanıyla değişir (016 → 017'den sonra).
+- 30.12 rakip incelemesi (@kukladanhikayeler "İmtihan", 177 bin beğeni): karşılıklı diyalog, ortada açılan merak sorusu, cevap son sahnede, gönderilecek tek cümlelik final. 018 "Bir Isırık Elma" (Sabit / İmam-ı Azam rivayeti) kendi metnimizle, karakter sesleriyle, 60-75 sn denenecek; rakibin diyalog/kurgu/görseli kopyalanmaz.
