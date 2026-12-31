@@ -1,0 +1,55 @@
+{
+ "id": "020",
+ "no": 20,
+ "title": "Bazubent",
+ "sahneler": [
+  {
+   "n": 1,
+   "anlatim": "Rüstem o gün adını sakladı. Bu yalan, ona hayatının en ağır acısını yaşattı."
+  },
+  {
+   "n": 2,
+   "anlatim": "Yıllar önce, doğacak çocuğu için eşine bir bazubent bırakmıştı. / Rüstem: Çocuğumuzun koluna tak. Onu bununla tanırım."
+  },
+  {
+   "n": 3,
+   "anlatim": "Oğlu Sohrab büyüdü, yiğit oldu. Hiç görmediği babasını aramaya çıktı."
+  },
+  {
+   "n": 4,
+   "anlatim": "Sohrab: Yüreğim sana ısındı. Yoksa sen Rüstem misin? / Rüstem: Hayır. Ben onun yanında bir hiçim."
+  },
+  {
+   "n": 5,
+   "anlatim": "İlk güreşi Sohrab kazandı, ama rakibinin canını bağışladı. İkincisinde, Rüstem hançerini çekti."
+  },
+  {
+   "n": 6,
+   "anlatim": "Sohrab: Babam Rüstem, bunu senin yanına bırakmaz."
+  },
+  {
+   "n": 7,
+   "anlatim": "Rüstem titreyen eliyle gencin kolunu açtı. Kendi bazubendini gördü. / Rüstem: Oğlum!"
+  },
+  {
+   "n": 8,
+   "anlatim": "Şahtan ilaç istedi, vermediler. Sohrab, aradığı babasının kucağında can verdi. Taşlar da konuşur... duymasını bilene."
+  }
+ ],
+ "caption": "Bazubent ⚔️🪨\n\nRüstem ile Sohrab... Biri adını sakladı, öteki babasını arıyordu.\nGerçeği bir kol bağı söyledi, ama çok geçti.\n\nSence Rüstem adını neden sakladı? 👇\nBu destanı bilen birine gönder. 🤍\n\n📌 Her gün 18.00'de yeni bir hikâye\nTaşlar da konuşur... duymasını bilene.\n\n(Firdevsi'nin Şehname'sinden; Kürt sözlü geleneğinde Rüstemê Zal adıyla da anlatılır.)",
+ "hashtags": [
+  "#taslardakonusur",
+  "#rüstem",
+  "#şehname",
+  "#destan",
+  "#ibretlikhikayeler"
+ ],
+ "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3MKPOmF7ngIMr8HhG8X5MT58qef/d5adeb2c-ca42-481c-844f-43016a486de3.mp4",
+ "higgsfield": {
+  "media_id": "d5adeb2c-ca42-481c-844f-43016a486de3",
+  "anlatici_ses": "Arthur (30fc8796-ceb6-4a66-b3a7-4a145ef7f346)",
+  "diger_sesler": "Rüstem=Barrett d603a8cd-3fe1-55e0-9245-617a2589131e, Sohrab=Julian 95429266-c0ac-4137-a209-63b8812b0f23",
+  "muzik": "ep1 müziği",
+  "montaj": "Higgsfield sandbox ~/tas/ep20 (ön gösterimli)"
+ }
+}
